@@ -32,3 +32,36 @@ exports.deletarVestigio = (req, res) => {
     res.json({ mensagem: 'Vestígio excluído!' });
   });
 };
+
+exports.atualizarVestigio = (req, res) => {
+  const { id } = req.params;
+  const { 
+    numero_procedimento, unidade_policia, local_origem, 
+    nome_transportador, codigo_rastreamento, natureza_exame, 
+    tipo_vestigio, protocolo, identificacao_recebedor 
+  } = req.body;
+
+  const sql = `
+    UPDATE recebimento_vestigios 
+    SET numero_procedimento = ?, unidade_policia = ?, local_origem = ?, 
+        nome_transportador = ?, codigo_rastreamento = ?, natureza_exame = ?, 
+        tipo_vestigio = ?, protocolo = ?, identificacao_recebedor = ?
+    WHERE id = ?
+  `;
+
+  const valores = [
+    numero_procedimento, unidade_policia, local_origem, 
+    nome_transportador, codigo_rastreamento, natureza_exame, 
+    tipo_vestigio, protocolo, identificacao_recebedor, id
+  ];
+
+  const db = require('../config/db'); // Garanta que o db está sendo importado
+
+  db.query(sql, valores, (erro, resultado) => {
+    if (erro) {
+      console.error(erro);
+      return res.status(500).json({ mensagem: 'Erro ao atualizar o vestígio.' });
+    }
+    res.json({ mensagem: 'Registro atualizado com sucesso!' });
+  });
+};

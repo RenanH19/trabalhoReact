@@ -80,6 +80,7 @@ export default function ListagemVestigios() {
                   <td>{new Date(vestigio.data_registro).toLocaleDateString()}</td>
                   <td className="acoes-container">
                     <Link to={`/detalhes/${vestigio.id}`} className="btn-detalhes">Detalhes</Link>
+                    <Link to={`/editar/${vestigio.id}`} className="btn-detalhes" style={{ backgroundColor: '#ffc107', color: '#000' }}>Editar</Link>
                     <button onClick={() => abrirModalParaExcluir(vestigio)} className="btn-excluir">
                       Excluir
                     </button>
