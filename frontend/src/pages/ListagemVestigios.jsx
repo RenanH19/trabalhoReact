@@ -1,4 +1,3 @@
-// src/pages/ListagemVestigios.jsx
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../services/api'; 
@@ -9,7 +8,6 @@ export default function ListagemVestigios() {
   const [vestigios, setVestigios] = useState([]);
   const [erro, setErro] = useState('');
   
-  // Estados para o controle do Modal de Exclusão
   const [modalAberto, setModalAberto] = useState(false);
   const [vestigioSelecionado, setVestigioSelecionado] = useState(null);
 

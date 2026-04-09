@@ -8,7 +8,7 @@ const PORTA = 3000;
 app.use(cors());
 app.use(express.json());
 
-// Toda rota que começar com /vestigios será tratada pelo vestigioRoutes
+
 app.use('/vestigios', vestigioRoutes);
 
 app.listen(PORTA, () => {

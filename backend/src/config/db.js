@@ -1,12 +1,12 @@
-// backend/db.js
 const mysql = require('mysql2');
 
-// Substitua 'sua_senha_aqui' pela senha do seu MySQL local (ex: root, 1234, etc)
+require('dotenv').config(); 
+
 const db = mysql.createConnection({
-  host: 'localhost',
-  user: 'root', 
-  password: 'Firm@nd1901', 
-  database: 'cadeia_custodia'
+  host: process.env.DB_HOST,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME
 });
 
 db.connect((erro) => {
