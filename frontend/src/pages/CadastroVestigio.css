@@ -1,0 +1,51 @@
+.cadastro-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: sans-serif;
+}
+
+.cadastro-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.form-group label {
+  font-weight: bold;
+  color: #c6c6c6;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box; /* Garante que o padding não quebre a largura */
+}
+
+.btn-salvar {
+  padding: 12px 15px;
+  background-color: #0056b3;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: background-color 0.2s ease;
+}
+
+.btn-salvar:hover {
+  background-color: #004085;
+}
+
+.mensagem-erro {
+  color: #d9534f;
+  background-color: #fdf7f7;
+  padding: 10px;
+  border: 1px solid #d9534f;
+  border-radius: 4px;
+}
